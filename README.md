@@ -7,6 +7,18 @@ DeepSeek Harness 的 OpenCode Go 额度、API 密钥与模型目录管理插件�
 - 包名：`dsh-opencode-go-hub`
 - 许可证：MIT
 
+## 效果预览
+
+![OpenCode Go Hub：设置页、密钥与额度面板总览](https://raw.githubusercontent.com/Destiny951/dsh-opencode-go-hub/main/docs/screenshots/overview.png)
+
+![输入框下方统计行：五小时、每周、每月读数与刷新按钮](https://raw.githubusercontent.com/Destiny951/dsh-opencode-go-hub/main/docs/screenshots/composer-dock.png)
+
+![实时模型目录：搜索、筛选、默认模型保护与模型信息](https://raw.githubusercontent.com/Destiny951/dsh-opencode-go-hub/main/docs/screenshots/model-catalog.png)
+
+![OpenCode Go 设置页原图](https://raw.githubusercontent.com/Destiny951/dsh-opencode-go-hub/main/docs/screenshots/settings.png)
+
+截图只保留插件界面；密钥预览已替换为通用脱敏占位符，不含账号、会话、工作区与真实密钥。
+
 ## 在 DeepSeek Harness 中检索并安装
 
 1. 打开 **插件**，在「实验性插件」中开启 **Custom plugin indexes**，随后出现 **Discover** 标签页。
