@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "title": {
+    "en": "OpenCode Go Hub Plugin Index",
+    "zh": "OpenCode Go Hub 插件索引"
+  },
+  "description": {
+    "en": "OpenCode Go quota, API key, and model catalog management for DeepSeek Harness.",
+    "zh": "DeepSeek Harness 的 OpenCode Go 额度、API 密钥与模型目录管理插件。"
+  },
+  "plugins": [
+    {
+      "name": "dsh-opencode-go-hub",
+      "title": {
+        "en": "OpenCode Go Hub",
+        "zh": "OpenCode Go 工作池与模型管理"
+      },
+      "description": {
+        "en": "Shows OpenCode Go 5-hour, weekly, and monthly quota usage in the composer stats row, and adds Settings → OpenCode Go to save and verify the API key, choose live catalog models, and hide unwanted models from the native picker.",
+        "zh": "在输入框下方统计行显示 OpenCode Go 五小时、每周、每月已用额度，并在「设置 → OpenCode Go」中保存验证 API 密钥、选择实时目录模型，以及从原生选择器隐藏不想要的模型。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2IiBmaWxsPSJub25lIj4KICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSIxNCIgc3Ryb2tlPSIjQzdDRkREIiBzdHJva2Utd2lkdGg9IjIuNCIvPgogIDxwYXRoIGQ9Ik0xOCA0YTE0IDE0IDAgMCAxIDEyLjEyIDciIHN0cm9rZT0iIzNENUFGRSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0zMC4xMiAyNUExNCAxNCAwIDAgMSAxOCAzMiIgc3Ryb2tlPSIjMTZBMzk0IiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHJlY3QgeD0iMTEiIHk9IjEyLjQiIHdpZHRoPSIxMCIgaGVpZ2h0PSIyLjYiIHJ4PSIxLjMiIGZpbGw9IiMzRDVBRkUiLz4KICA8cmVjdCB4PSIxMSIgeT0iMTYuNyIgd2lkdGg9IjE0IiBoZWlnaHQ9IjIuNiIgcng9IjEuMyIgZmlsbD0iIzE2QTM5NCIvPgogIDxyZWN0IHg9IjExIiB5PSIyMSIgd2lkdGg9IjciIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSIjRTM5QTFBIi8+Cjwvc3ZnPgo=",
+      "author": "Destiny951",
+      "homepage": "https://github.com/Destiny951/dsh-opencode-go-hub#readme",
+      "repository": {
+        "url": "https://github.com/Destiny951/dsh-opencode-go-hub"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798079251,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Destiny951/dsh-opencode-go-hub",
+            "commit": "514d9c26d40adbc44954ee7cf9ca240c9dbaf1d2"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.4"
+          }
+        }
+      ]
+    }
+  ]
+}
