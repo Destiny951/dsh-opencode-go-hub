@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenCode Go 工作池与模型管理",
+    "description": "在输入框下方统计行显示紧凑的 OpenCode Go 额度读数（五小时、每周、每月已用百分比与刷新按钮），并在「设置」中增加 OpenCode Go 页面。设置页通过 Harness 凭据库保存并验证 OPENCODE_GO_API_KEY 密钥、展示额度工作池、管理实时模型目录（支持搜索、筛选和勾选）。插件用自己的状态文件保存 OpenCode Go 模型选择，启动及配置重载时自动核对并修复 pi-ai 的 opencode-go 主路由与新模型 companion 路由。未勾选的模型从原生模型选择器隐藏，当前默认模型锁定保留。密钥只保留在宿主端，请求仅发往 opencode.ai。依赖 Harness 凭据库、配置编辑器与 llm-pi-ai 适配器。"
+  }
+}

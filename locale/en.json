@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenCode Go Hub",
+    "description": "A compact OpenCode Go quota reading in the composer's bottom statistics row (5-hour, weekly, and monthly used percentages plus a refresh button) and an OpenCode Go page in Settings. The settings page saves and verifies the OPENCODE_GO_API_KEY credential through the Harness credential store, shows the quota pool, and manages the live OpenCode Go chat model catalog with search, filters, and checkboxes. The plugin owns the OpenCode Go provider selection in its own state file and reconciles the pi-ai opencode-go route (plus companion routes for models not yet in the installed pi-ai catalog) on startup and after profile reloads. Hidden models leave the native model picker; the current default model stays locked. Requests go only to opencode.ai; the key never leaves the Host. Requires the Harness credential store, configuration editor, and llm-pi-ai adapter."
+  }
+}
