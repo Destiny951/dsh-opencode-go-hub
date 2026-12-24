@@ -27,12 +27,12 @@
       },
       "versions": [
         {
-          "version": "1.0.0",
-          "publishTimestamp": 1798079251,
+          "version": "1.0.1",
+          "publishTimestamp": 1798081108,
           "source": {
             "type": "git",
             "url": "https://github.com/Destiny951/dsh-opencode-go-hub",
-            "commit": "514d9c26d40adbc44954ee7cf9ca240c9dbaf1d2"
+            "commit": "3bd6f6d4fc091d26864656283028c697c82cb4ba"
           },
           "engines": {
             "dsh": "^0.3.0-rc.4"
