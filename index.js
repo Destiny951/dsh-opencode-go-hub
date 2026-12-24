@@ -301,12 +301,31 @@ let knownIdsCache
 function knownModelIds() {
   if (knownIdsCache !== undefined) return knownIdsCache
   const known = new Set()
+  const require = createRequire(import.meta.url)
+  const roots = []
+  if (typeof process.env.DSH_INSTALL_DIR === 'string' && process.env.DSH_INSTALL_DIR !== '') {
+    roots.push(process.env.DSH_INSTALL_DIR)
+  }
+  if (typeof process.resourcesPath === 'string' && process.resourcesPath !== '') {
+    roots.push(path.join(process.resourcesPath, 'app.asar', 'dsh', 'node_modules'))
+  }
+  if (typeof process.execPath === 'string' && process.execPath !== '') {
+    roots.push(path.join(path.dirname(process.execPath), 'resources', 'app.asar', 'dsh', 'node_modules'))
+  }
+  roots.push(process.cwd())
+  let catalogPath = null
+  let resolveError = null
+  for (const root of roots) {
+    try {
+      const resolved = require.resolve('@earendil-works/pi-ai/providers/all', { paths: [root] })
+      catalogPath = path.join(path.dirname(resolved), 'data', 'opencode-go.json')
+      break
+    } catch (error) {
+      resolveError = error
+    }
+  }
   try {
-    const require = createRequire(import.meta.url)
-    const resolved = require.resolve('@earendil-works/pi-ai/providers/all', {
-      paths: [process.env.DSH_INSTALL_DIR, process.cwd()].filter(Boolean),
-    })
-    const catalogPath = path.join(path.dirname(resolved), 'data', 'opencode-go.json')
+    if (catalogPath === null) throw resolveError ?? new Error('pi-ai package resolution failed')
     const data = JSON.parse(fs.readFileSync(catalogPath, 'utf8'))
     for (const group of Object.values(data)) {
       if (!isPlainObject(group)) continue
