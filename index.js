@@ -18,7 +18,6 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { createRequire } from 'node:module'
 
 export const name = 'opencode-go-hub'
 export const inject = ['webServer']
@@ -298,34 +297,35 @@ async function describeCredential(ctx, ref) {
 
 /** Chat model ids the installed pi-ai catalog already ships for the opencode-go route. */
 let knownIdsCache
+function piAiCatalogCandidates() {
+  const tail = ['@earendil-works', 'pi-ai', 'dist', 'providers', 'data', 'opencode-go.json']
+  const candidates = []
+  const installDir = process.env.DSH_INSTALL_DIR
+  if (typeof installDir === 'string' && installDir !== '') {
+    let current = path.resolve(installDir)
+    for (let depth = 0; depth < 8; depth++) {
+      candidates.push(path.join(current, ...tail))
+      const parent = path.dirname(current)
+      if (parent === current) break
+      current = parent
+    }
+  }
+  if (typeof process.resourcesPath === 'string' && process.resourcesPath !== '') {
+    candidates.push(path.join(process.resourcesPath, 'app.asar', 'dsh', 'node_modules', ...tail))
+  }
+  if (typeof process.execPath === 'string' && process.execPath !== '') {
+    candidates.push(path.join(path.dirname(process.execPath), 'resources', 'app.asar', 'dsh', 'node_modules', ...tail))
+  }
+  candidates.push(path.join(process.cwd(), 'node_modules', ...tail))
+  return candidates
+}
+
 function knownModelIds() {
   if (knownIdsCache !== undefined) return knownIdsCache
   const known = new Set()
-  const require = createRequire(import.meta.url)
-  const roots = []
-  if (typeof process.env.DSH_INSTALL_DIR === 'string' && process.env.DSH_INSTALL_DIR !== '') {
-    roots.push(process.env.DSH_INSTALL_DIR)
-  }
-  if (typeof process.resourcesPath === 'string' && process.resourcesPath !== '') {
-    roots.push(path.join(process.resourcesPath, 'app.asar', 'dsh', 'node_modules'))
-  }
-  if (typeof process.execPath === 'string' && process.execPath !== '') {
-    roots.push(path.join(path.dirname(process.execPath), 'resources', 'app.asar', 'dsh', 'node_modules'))
-  }
-  roots.push(process.cwd())
-  let catalogPath = null
-  let resolveError = null
-  for (const root of roots) {
-    try {
-      const resolved = require.resolve('@earendil-works/pi-ai/providers/all', { paths: [root] })
-      catalogPath = path.join(path.dirname(resolved), 'data', 'opencode-go.json')
-      break
-    } catch (error) {
-      resolveError = error
-    }
-  }
   try {
-    if (catalogPath === null) throw resolveError ?? new Error('pi-ai package resolution failed')
+    const catalogPath = piAiCatalogCandidates().find(candidate => fs.existsSync(candidate))
+    if (catalogPath === undefined) throw new Error('installed pi-ai opencode-go.json was not found')
     const data = JSON.parse(fs.readFileSync(catalogPath, 'utf8'))
     for (const group of Object.values(data)) {
       if (!isPlainObject(group)) continue

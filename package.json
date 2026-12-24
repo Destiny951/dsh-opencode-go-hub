@@ -1,6 +1,6 @@
 {
   "name": "dsh-opencode-go-hub",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "description": "OpenCode Go quota, API key, and model catalog manager for DeepSeek Harness.",
   "license": "MIT",
